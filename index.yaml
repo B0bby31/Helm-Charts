@@ -1,5 +1,26 @@
 apiVersion: v1
 entries:
+  agent-sandbox:
+  - apiVersion: v2
+    appVersion: v1.0.13
+    created: "2026-12-04T19:51:49.244375325Z"
+    description: Kubernetes controller for managing agent sandboxes
+    digest: 51672cca6cdc6d41ce39009944d71f84ac31a31f531e81f42540f32463d4ea6a
+    home: https://github.com/kubernetes-sigs/agent-sandbox
+    keywords:
+    - agent
+    - sandbox
+    - kubernetes
+    maintainers:
+    - name: Kubernetes SIGs
+      url: https://github.com/kubernetes-sigs
+    name: agent-sandbox
+    sources:
+    - https://github.com/kubernetes-sigs/agent-sandbox
+    type: application
+    urls:
+    - https://b0bby31.github.io/Helm-Charts/agent-sandbox-1.0.13.tgz
+    version: 1.0.13
   cert-manager-webhook-njalla:
   - apiVersion: v2
     appVersion: v0.2.1
@@ -332,4 +353,4 @@ entries:
     urls:
     - https://github.com/B0bby31/Helm-Charts/releases/download/split-pro-0.1.0/split-pro-0.1.0.tgz
     version: 0.1.0
-generated: "2025-10-18T10:09:58.370545481Z"
+generated: "2026-12-04T19:51:49.242742748Z"
