@@ -1,0 +1,102 @@
+name: Sync agent-sandbox Helm Chart
+
+on:
+  schedule:
+    # Check for new upstream releases every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional upstream tag to sync (e.g. v1.0.2). Leave empty for latest."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  sync-chart:
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM_REPO: kubernetes-sigs/agent-sandbox
+      CHART_PATH: helm
+      CHART_NAME: agent-sandbox
+      PAGES_BRANCH: gh-pages
+      PAGES_URL: https://b0bby31.github.io/Helm-Charts
+
+    steps:
+      - name: Determine target upstream release
+        id: upstream
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG=$(curl -fsSL "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" \
+              | jq -r '.tag_name')
+          fi
+
+          if [ -z "$TAG" ] || [ "$TAG" = "null" ]; then
+            echo "Failed to resolve upstream release tag."
+            exit 1
+          fi
+
+          CHART_VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${CHART_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Target release: ${TAG} (chart version: ${CHART_VERSION})"
+
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PAGES_BRANCH }}
+          path: gh-pages
+
+      - name: Check if chart version already exists
+        id: check
+        run: |
+          PACKAGE_FILE="gh-pages/${CHART_NAME}-${{ steps.upstream.outputs.version }}.tgz"
+          if [ -f "$PACKAGE_FILE" ]; then
+            echo "Chart ${PACKAGE_FILE} is already published. Skipping."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout upstream agent-sandbox at release tag
+        if: steps.check.outputs.exists == 'false'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM_REPO }}
+          ref: ${{ steps.upstream.outputs.tag }}
+          path: upstream
+
+      - name: Set up Helm
+        if: steps.check.outputs.exists == 'false'
+        uses: azure/setup-helm@v4
+
+      - name: Package chart and update index.yaml
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          helm package "upstream/${CHART_PATH}" \
+            --version "${{ steps.upstream.outputs.version }}" \
+            --app-version "${{ steps.upstream.outputs.tag }}" \
+            --destination gh-pages
+
+          if [ -f gh-pages/index.yaml ]; then
+            helm repo index gh-pages \
+              --url "${PAGES_URL}" \
+              --merge gh-pages/index.yaml
+          else
+            helm repo index gh-pages \
+              --url "${PAGES_URL}"
+          fi
+
+      - name: Commit and push to gh-pages
+        if: steps.check.outputs.exists == 'false'
+        working-directory: gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${CHART_NAME}-${{ steps.upstream.outputs.version }}.tgz" index.yaml
+          git commit -m "chore(${CHART_NAME}): publish chart ${{ steps.upstream.outputs.version }} (upstream ${{ steps.upstream.outputs.tag }})"
+          git push origin "${PAGES_BRANCH}"
