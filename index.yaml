@@ -3,7 +3,7 @@ entries:
   agent-sandbox:
   - apiVersion: v2
     appVersion: v1.0.14
-    created: "2026-12-11T04:50:06.667896459Z"
+    created: "2026-12-13T15:26:58.933609826Z"
     description: Kubernetes controller for managing agent sandboxes
     digest: 838e2333ac352f5e738301ba9c6dd7917e4510daf6f99d36194c42ec83911de0
     home: https://github.com/kubernetes-sigs/agent-sandbox
@@ -23,7 +23,7 @@ entries:
     version: 1.0.14
   - apiVersion: v2
     appVersion: v1.0.13
-    created: "2026-12-11T04:50:06.665260066Z"
+    created: "2026-12-13T15:26:58.932120853Z"
     description: Kubernetes controller for managing agent sandboxes
     digest: 51672cca6cdc6d41ce39009944d71f84ac31a31f531e81f42540f32463d4ea6a
     home: https://github.com/kubernetes-sigs/agent-sandbox
@@ -260,6 +260,29 @@ entries:
     urls:
     - https://github.com/B0bby31/Helm-Charts/releases/download/invidious-2.3.0/invidious-2.3.0.tgz
     version: 2.3.0
+  sandbox-router:
+  - apiVersion: v2
+    appVersion: v1.0.14
+    created: "2026-12-13T15:26:58.934311346Z"
+    description: Reverse proxy that routes SDK and browser traffic to Agent Sandbox
+      sandboxes
+    digest: 13d06b6d0bbe14c1692bd9435e3754add6eeea58837e8e19e4436587a748e050
+    home: https://github.com/kubernetes-sigs/agent-sandbox
+    keywords:
+    - agent
+    - sandbox
+    - router
+    - kubernetes
+    maintainers:
+    - name: Kubernetes SIGs
+      url: https://github.com/kubernetes-sigs
+    name: sandbox-router
+    sources:
+    - https://github.com/kubernetes-sigs/agent-sandbox
+    type: application
+    urls:
+    - https://b0bby31.github.io/Helm-Charts/sandbox-router-1.0.14.tgz
+    version: 1.0.14
   split-pro:
   - apiVersion: v2
     appVersion: v1.3.4
@@ -373,4 +396,4 @@ entries:
     urls:
     - https://github.com/B0bby31/Helm-Charts/releases/download/split-pro-0.1.0/split-pro-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T04:50:06.663388166Z"
+generated: "2026-12-13T15:26:58.930636108Z"
