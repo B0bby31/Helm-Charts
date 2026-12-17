@@ -2,8 +2,28 @@ apiVersion: v1
 entries:
   agent-sandbox:
   - apiVersion: v2
+    appVersion: v1.0.15
+    created: "2026-12-17T21:32:56.681066648Z"
+    description: Kubernetes controller for managing agent sandboxes
+    digest: 0e034d312fb7e2ebee392d62da053ddd1b4272640fe3f608ad177ee9a62130a0
+    home: https://github.com/kubernetes-sigs/agent-sandbox
+    keywords:
+    - agent
+    - sandbox
+    - kubernetes
+    maintainers:
+    - name: Kubernetes SIGs
+      url: https://github.com/kubernetes-sigs
+    name: agent-sandbox
+    sources:
+    - https://github.com/kubernetes-sigs/agent-sandbox
+    type: application
+    urls:
+    - https://b0bby31.github.io/Helm-Charts/agent-sandbox-1.0.15.tgz
+    version: 1.0.15
+  - apiVersion: v2
     appVersion: v1.0.14
-    created: "2026-12-13T15:26:58.933609826Z"
+    created: "2026-12-17T21:32:56.679199832Z"
     description: Kubernetes controller for managing agent sandboxes
     digest: 838e2333ac352f5e738301ba9c6dd7917e4510daf6f99d36194c42ec83911de0
     home: https://github.com/kubernetes-sigs/agent-sandbox
@@ -23,7 +43,7 @@ entries:
     version: 1.0.14
   - apiVersion: v2
     appVersion: v1.0.13
-    created: "2026-12-13T15:26:58.932120853Z"
+    created: "2026-12-17T21:32:56.677983908Z"
     description: Kubernetes controller for managing agent sandboxes
     digest: 51672cca6cdc6d41ce39009944d71f84ac31a31f531e81f42540f32463d4ea6a
     home: https://github.com/kubernetes-sigs/agent-sandbox
@@ -263,7 +283,7 @@ entries:
   sandbox-router:
   - apiVersion: v2
     appVersion: v1.0.14
-    created: "2026-12-13T15:26:58.934311346Z"
+    created: "2026-12-17T21:32:56.681790023Z"
     description: Reverse proxy that routes SDK and browser traffic to Agent Sandbox
       sandboxes
     digest: 13d06b6d0bbe14c1692bd9435e3754add6eeea58837e8e19e4436587a748e050
@@ -396,4 +416,4 @@ entries:
     urls:
     - https://github.com/B0bby31/Helm-Charts/releases/download/split-pro-0.1.0/split-pro-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-13T15:26:58.930636108Z"
+generated: "2026-12-17T21:32:56.676726326Z"
