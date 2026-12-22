@@ -438,4 +438,20 @@ entries:
     urls:
     - https://github.com/B0bby31/Helm-Charts/releases/download/split-pro-0.1.0/split-pro-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-17T22:04:53.754075231Z"
+  tars:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-12-22T00:07:55.813977879Z"
+    description: TARS, agent orchestration on Kubernetes - the orchestrator, session
+      sandbox pools and agent profiles.
+    digest: a41f372a48e39150fa3b5595ba031d7508b5039d9465379dfd6f385460b4c7f3
+    home: https://github.com/B0bby31/TARS
+    kubeVersion: '>=1.29.0-0'
+    name: tars
+    sources:
+    - https://github.com/B0bby31/TARS
+    type: application
+    urls:
+    - https://github.com/B0bby31/Helm-Charts/releases/download/tars-0.1.0/tars-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-22T00:07:55.814025458Z"
